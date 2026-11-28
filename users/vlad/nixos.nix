@@ -2,6 +2,8 @@
 
 {
 	lib,
+	pkgs,
+	inputs,
 	...
 }:
 {
@@ -34,6 +36,25 @@
 	nixpkgs.config.permittedInsecurePackages = [
 		"ventoy-gtk3-1.1.18"
 	];
+
+	# https://nixos-and-flakes.thiscute.world/nixpkgs/overriding
+	nixpkgs.overlays = let
+		typy-input-pkg = inputs.typy.packages.${pkgs.system}.default;
+	in [
+		(final: prev: {
+			typy-pkg = typy-input-pkg.overrideAttrs {
+				postInstall = ''
+					mkdir -p $out/share/typy
+					cp $src/resources/lang/*.txt $out/share/typy/
+
+					wrapProgram $out/bin/typy \
+					--run "mkdir -p ~/.local/share/typy" \
+					--run "cp -n $out/share/typy/*.txt ~/.local/share/typy/"
+				'';
+			};
+		})	
+	];
+
 }
 
 # vim:ts=2:

@@ -49,9 +49,9 @@
 			flake = {
 				nixosConfigurations.nixos = let
 					user = "vlad";
-					specialArgs = { username = user; };
+					myArgs = { username = user; };
 				in nixpkgs.lib.nixosSystem {
-					specialArgs = { inherit inputs; };
+					specialArgs = { inherit inputs; } // myArgs;
 					modules = [
 						./hosts/nixos
 						./users/${user}/nixos.nix
@@ -61,7 +61,7 @@
 							home-manager.useGlobalPkgs = true;
 							home-manager.useUserPackages = true;
 
-							home-manager.extraSpecialArgs = { inherit inputs; } // specialArgs;
+							home-manager.extraSpecialArgs = { inherit inputs; } // myArgs;
 							home-manager.users.${user}.imports = [ ./users/${user}/home.nix ];
 						}
 					];
