@@ -465,25 +465,10 @@ window-rule {
     open-floating true
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
 window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"org.gnome.Calculator"#
 
     open-floating true
-	opacity 0.7
-	shadow { off; }
-	background-effect {
-		blur false // for some reason doesn't get applied
-	}
-	popups {
-		background-effect {
-			blur false // for some reason doesn't get applied
-		}
-	}
-
 	min-width	469
 	max-width	469
 	min-height	616
