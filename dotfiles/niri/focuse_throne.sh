@@ -1,11 +1,11 @@
 #! /usr/bin/env bash
 
 # Прочитать pid и is_focused окна niri
-IFS=':' read id pid is_focused < <( niri msg -j windows | jq '.[] | select( .title | match("AmneziaVPN")) | "\(.id):\(.pid):\(.is_focused)"' -r )
+IFS=':' read id pid is_focused < <( niri msg -j windows | jq '.[] | select( .title | match("Throne")) | "\(.id):\(.pid):\(.is_focused)"' -r )
 
 if [[ ! -n "$is_focused" ]]; then
-	# окон amnezia нету
-	AmneziaVPN
+	# окон throne нету
+	Throne
 elif [[ "$is_focused" == "false" ]]; then
 	# окно не сфокусировано, но есть -- сфокусируюсь
 	niri msg action focus-window --id $id
