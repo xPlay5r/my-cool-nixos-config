@@ -4,7 +4,7 @@ content = "words"
 code_language = "any"
 
 [language]
-lang = "english"
+lang = "russian"
 
 [modes]
 default_mode = "normal"

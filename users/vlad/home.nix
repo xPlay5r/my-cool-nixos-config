@@ -31,6 +31,7 @@
 
 		# cli
 		../../modules/home/bash
+		../../modules/home/starship
 		../../modules/home/fastfetch
 		../../modules/home/nvim
 		../../modules/home/nvim/modules

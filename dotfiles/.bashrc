@@ -14,10 +14,11 @@ alias l='lsd --color auto --hyperlink auto -A -l'
 alias lt='lsd --color auto --hyperlink auto -A --tree'
 alias li='lsd --color auto --hyperlink auto -A -i'
 alias e='nvim'
-alias c='nvim    +"exe \"norm 1\\<C-o>\""'
-alias cc='nvim   +"exe \"norm 2\\<C-o>\""'
-alias ccc='nvim  +"exe \"norm 3\\<C-o>\""'
-alias cccc='nvim +"exe \"norm 4\\<C-o>\""'
+alias c='nvim    +"exe \"norm  \\<C-o>\""'
+alias cc='nvim    +"exe \"norm 1\\<C-o>\""'
+alias ccc='nvim   +"exe \"norm 2\\<C-o>\""'
+alias cccc='nvim  +"exe \"norm 3\\<C-o>\""'
+alias ccccc='nvim +"exe \"norm 4\\<C-o>\""'
 alias reb='sudo nixos-rebuild switch'
 alias ZQ=logout
 alias q=logout
@@ -28,6 +29,11 @@ function mkcd {
 
 function mkcdp {
 	mkdir -p "$1" && cd "$1"
+}
+
+# this will agree with whatever you tell it
+function this {
+	echo "indeed it ${@}"
 }
 
 # Yes to <CR> (still splits single commands)

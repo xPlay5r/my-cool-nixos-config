@@ -561,7 +561,7 @@ binds {
     Mod+B repeat=false hotkey-overlay-title="Open a browser: brave" { spawn "brave"; }
 	// Не могу просто kill throne: он закроет все свои инстансы и не будет иметь значение
 	Mod+P repeat=false hotkey-overlay-title="Open|Focus|Close VPN (amnezia)" { spawn "/home/vlad/.config/niri/focuse_throne.sh"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+N repeat=false hotkey-overlay-title="Toggle control center" { spawn "swaync-client" "-t" "-sw"; }
     Mod+Shift+Period repeat=false hotkey-overlay-title="Open Emoji selector" { spawn "/usr/bin/gnome-characters"; }
     Mod+F1 repeat=false hotkey-overlay-title="Shutdown" { spawn "systemctl" "poweroff"; }
@@ -623,6 +623,11 @@ binds {
     Mod+Ctrl+J     { move-window-down; }
     Mod+Ctrl+K     { move-window-up; }
     Mod+Ctrl+L     { move-column-right; }
+
+	Mod+Alt+H	{ set-column-width "-5%"; }
+	Mod+Alt+J	{ set-window-height "-5%"; }
+	Mod+Alt+K	{ set-window-height "+5%"; }
+	Mod+Alt+L	{ set-column-width "+5%"; }
 
     // Alternative commands that move across workspaces when reaching
     // the first or last window in a column.
