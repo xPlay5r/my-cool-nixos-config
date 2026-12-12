@@ -17,12 +17,12 @@
 		themeFile = "tokyo_night_night";
 
 		font.name = "JetBrainsMono Nerd Font";
-		font.size = 11;
+		font.size = 14;
 
 		settings = {
 			editor = "nvim";
 			shell = "bash --login";
-			shell_integration = true;
+			shell_integration = "no-cursor";
 
 			enable_audio_bell = true;
 

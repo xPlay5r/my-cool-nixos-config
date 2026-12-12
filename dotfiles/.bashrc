@@ -4,6 +4,10 @@
 
 # https://www.gnu.org/software/bash/manual/bash.html
 
+# https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A71-Introduction
+# (ble.sh) Write the following line near the top of .bashrc
+source -- "$(blesh-share)"/ble.sh --attach=none && set -o vi
+
 export EDITOR=nvim
 export MANPAGER='nvim +Man!'
 HISTTIMEFORMAT='%F %T '
@@ -42,5 +46,8 @@ shopt -s histappend
 
 # https://github.com/starship/starship/blob/main/docs/ru-RU/guide/README.md
 eval "$(starship init bash)"
+
+# (ble.sh) Write the following line at the bottom of .bashrc
+[[ ! ${BLE_VERSION-} ]] || ble-attach
 
 # vim:ts=4:

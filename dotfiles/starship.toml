@@ -1,0 +1,68 @@
+# starship.toml
+
+# https://starship.rs/presets/jetpack
+add_newline = false
+continuation_prompt = "[│ ](dimmed white)"
+
+format = """
+$status\
+$username\
+$hostname\
+$directory\
+$jobs\
+$character"""
+
+# Have to include ble.sh
+right_format = """
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$cmd_duration"""
+
+[status]
+disabled = false
+format = "[$symbol $status(\\($common_meaning\\)) ]($style)"
+style='red'
+symbol = "❌"
+
+[character]
+format = "$symbol "
+success_symbol = "[\\$](bold bright-purple)"
+error_symbol = "[\\$](bold bright-red)"
+
+[custom.characters]
+format = "[␩␩␩␩ ](bright-blue)"
+when = true
+
+[username]
+style_user = "bright-yellow bold italic"
+style_root = "purple bold italic"
+format = "[$user@]($style) "
+disabled = false
+show_always = false
+
+[directory]
+home_symbol = " "
+truncation_length = 3
+truncation_symbol = ""
+read_only = " "
+use_os_path_sep = false
+style = "cyan"
+format = '[$path]($style)[$read_only]($read_only_style) '
+repo_root_style = 'bold bright-purple'
+before_repo_root_style = 'dim cyan'
+repo_root_format = '[$before_root_path]($before_repo_root_style)[ ](bold bright-purple)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) '
+
+[jobs]
+format = "[$symbol$number]($style) "
+style = "white"
+symbol = "[▶](blue italic)"
+
+[nix_shell]
+style = 'bold italic dimmed blue'
+symbol = '✶'
+format = '[$symbol nix⎪$state⎪]($style) [$name](italic dimmed white)'
+impure_msg = '[⌽](bold dimmed red)'
+pure_msg = '[⌾](bold dimmed green)'
+unknown_msg = '[◌](bold dimmed yellow)'

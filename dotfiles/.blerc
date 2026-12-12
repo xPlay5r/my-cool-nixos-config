@@ -1,0 +1,40 @@
+# Disable EOF marker like "[ble: EOF]"
+bleopt prompt_eol_mark=''
+
+# Disable error exit marker like "[ble: exit %d]"
+bleopt exec_errexit_mark=
+
+# Disable elapsed-time marker like "[ble: elapsed 1.203s (CPU 0.4%)]"
+bleopt exec_elapsed_mark=
+
+# Disable some other markers like "[ble: ...]"
+bleopt edit_marker=
+bleopt edit_marker_error=
+
+# perfomance
+bleopt highlight_timeout_async=5000
+bleopt highlight_timeout_sync=50
+bleopt highlight_eval_word_limit=200
+
+bleopt complete_limit_auto=2000
+bleopt complete_limit_auto_menu=100
+bleopt complete_timeout_auto=5000
+bleopt complete_timeout_compvar=200
+bleopt complete_polling_cycle=50
+
+# colors
+ble-face auto_complete=fg=242,underline
+ble-face vbell_erase=none
+
+bleopt prompt_ps1_transient='always'
+bleopt prompt_ps1_final='${ esc_ps1="${ starship module custom.characters; starship module character; }"; echo -n "${esc_ps1@P}"; }'
+
+# vim
+ble-bind -m vi_cmap --cursor 0
+ble-bind -m vi_imap --cursor 5
+ble-bind -m vi_nmap --cursor 2
+ble-bind -m vi_omap --cursor 4
+ble-bind -m vi_smap --cursor 2
+ble-bind -m vi_xmap --cursor 2
+
+# vim:ft=sh:ts=4:
