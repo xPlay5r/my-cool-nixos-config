@@ -17,7 +17,7 @@
 		themeFile = "tokyo_night_night";
 
 		font.name = "JetBrainsMono Nerd Font";
-		font.size = 14;
+		font.size = 15;
 
 		settings = {
 			editor = "nvim";

@@ -22,9 +22,9 @@ $cmd_duration"""
 
 [status]
 disabled = false
-format = "[$symbol $status(\\($common_meaning\\)) ]($style)"
+format = "[$status(\\($common_meaning\\)) ]($style)"
 style='red'
-symbol = "❌"
+symbol = "✗"
 
 [character]
 format = "$symbol "
