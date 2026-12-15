@@ -2,6 +2,7 @@ set editing-mode emacs
 set show-mode-in-prompt off
 
 set colored-stats on
+set completion-ignore-case on
 set mark-directories on
 set mark-modified-lines off
 set mark-symlinked-directories on
@@ -9,6 +10,7 @@ set match-hidden-files on
 set menu-complete-display-prefix on
 set show-all-if-unmodified on
 set skip-completed-text on
+set visible-stats on
 
 "\x08": backward-kill-word
 

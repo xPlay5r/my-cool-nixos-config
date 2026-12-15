@@ -1,25 +1,30 @@
 {
-	config,
+	pkgs,
 	...
-}:
-{
-	programs.neovim = {
-		enable = true;
-		defaultEditor = true;
-		withNodeJs = true;
-		# withPython3 = true;
-
-		initLua = /* lua */ ''
-			require("config.options")
-			require("config.autocommands")
-			require("config.mappings")
-		'';
-	};
-
-	home.file.".config/nvim/lua" = {
-		source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/modules/home/nvim/lua";
-		recursive = true;
-	};
+}: let
+	# https://wiki.nixos.org/wiki/Neovim/en
+	nvim-fhs = {
+	  buildFHSEnv,
+	  writeShellScript,
+	  neovim,
+	}:
+		buildFHSEnv {
+		  name = "nvim";
+		  targetPkgs = pkgs: [ neovim ]
+        ++ (with pkgs; [
+          cargo
+          clang
+          luarocks
+          lua5_1
+        ]);
+		
+		  runScript = writeShellScript "nvim-fhs.sh" ''
+		    exec ${neovim}/bin/nvim "$@"
+		  '';
+		};
+in {
+	home.packages = with pkgs; [
+		(pkgs.callPackage nvim-fhs { })
+	];
 }
-
 # vim:ts=2:

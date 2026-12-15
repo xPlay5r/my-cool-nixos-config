@@ -35,7 +35,6 @@
 		../../modules/home/starship
 		../../modules/home/fastfetch
 		../../modules/home/nvim
-		../../modules/home/nvim/modules
 		../../modules/home/monkeytype
 
 		# windows

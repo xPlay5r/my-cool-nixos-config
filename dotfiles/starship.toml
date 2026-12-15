@@ -5,7 +5,7 @@ add_newline = false
 continuation_prompt = "[│ ](dimmed white)"
 
 format = """
-$status\
+($status )\
 $username\
 $hostname\
 $directory\
@@ -22,9 +22,11 @@ $cmd_duration"""
 
 [status]
 disabled = false
-format = "[$status(\\($common_meaning\\)) ]($style)"
+pipestatus = true
+format = "[$status(\\($common_meaning\\))]($style)"
+pipestatus_format = "[\\[](dimmed white)$pipestatus[\\] => ](dimmed white)[$status(\\($common_meaning\\))]($style)"
+pipestatus_separator = "[ | ](dimmed gray)"
 style='red'
-symbol = "✗"
 
 [character]
 format = "$symbol "

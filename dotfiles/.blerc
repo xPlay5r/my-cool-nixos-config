@@ -11,6 +11,11 @@ bleopt exec_elapsed_mark=
 bleopt edit_marker=
 bleopt edit_marker_error=
 
+# autocompletion
+bleopt complete_menu_style=desc
+bleopt complete_auto_delay=500
+bleopt complete_auto_history=
+
 # colors
 ble-face auto_complete=fg=242,underline
 ble-face vbell_erase=none
