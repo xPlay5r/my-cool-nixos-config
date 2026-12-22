@@ -19,6 +19,7 @@ bleopt complete_auto_history=
 # colors
 ble-face auto_complete=fg=242,underline
 ble-face vbell_erase=none
+ble-face command_keyword=fg=blue,italic
 
 # bleopt prompt_ps1_transient=yes
 # bleopt prompt_ps1_final='${ esc_ps1="${ starship module custom.characters; starship module character; }"; echo -n "${esc_ps1@P}"; }'
@@ -27,67 +28,67 @@ ble-face vbell_erase=none
 
 # vim
 function my/vim-load-hook {
-	bleopt keymap_vi_mode_show:=
+  bleopt keymap_vi_mode_show:=
 
-	ble-bind -m vi_cmap --cursor 0
-	ble-bind -m vi_imap --cursor 5
-	ble-bind -m vi_nmap --cursor 2
-	ble-bind -m vi_omap --cursor 4
-	ble-bind -m vi_smap --cursor 2
-	ble-bind -m vi_xmap --cursor 2
+  ble-bind -m vi_cmap --cursor 0
+  ble-bind -m vi_imap --cursor 5
+  ble-bind -m vi_nmap --cursor 2
+  ble-bind -m vi_omap --cursor 4
+  ble-bind -m vi_smap --cursor 2
+  ble-bind -m vi_xmap --cursor 2
 
-	ble-bind -m vi_imap -f C-c discard-line
-	ble-bind -m vi_nmap -f C-c discard-line
+  ble-bind -m vi_imap -f C-c discard-line
+  ble-bind -m vi_nmap -f C-c discard-line
 
-	ble-bind -m vi_imap -f C-p history-search-backward
-	ble-bind -m vi_imap -f C-n history-search-forward
+  ble-bind -m vi_imap -f C-p history-search-backward
+  ble-bind -m vi_imap -f C-n history-search-forward
 
-	ble-import vim-surround
+  ble-import vim-surround
 
-	# Actually I dont want so much abstractions
+  # Actually I dont want so much abstractions
 
-	# ble-import lib/vim-airline
-	#
-	# # I don't need a lot of that
-	# bleopt vim_airline_section_a='\e[1m\q{lib/vim-airline/mode}'
-	# # bleopt vim_airline_section_b='\q{lib/vim-airline/gitstatus}'
-	# bleopt vim_airline_section_b=
-	# # bleopt vim_airline_section_c='\w'
-	# bleopt vim_airline_section_c=
-	# # bleopt vim_airline_section_x='bash'
-	# bleopt vim_airline_section_x=
-	# # bleopt vim_airline_section_y='$_ble_util_locale_encoding[unix]'
-	# bleopt vim_airline_section_y=
-	# bleopt vim_airline_section_z=' \q{history-percentile} \e[1m!\q{history-index}/\!\e[22m \q{position}'
-	#
-	# # tokyonight colors (https://wixdaq.github.io/Tokyo-Night-Website/)
-	# ble-face vim_airline_a='fg=#1a1b26,bg=#7aa2f7'
-	# ble-face vim_airline_b='fg=#7aa2f7,bg=#414868'
-	# ble-face vim_airline_c='fg=#c0caf5'
-	#
-	# ble-face vim_airline_error='fg=#1a1b26,bg=#f7768e'
-	# ble-face vim_airline_term='fg=#f7768e,bg=#414868'
-	# ble-face vim_airline_warning='fg=#c0caf5'
-	#
-	# ble-face vim_airline_a_normal='fg=#1a1b26,bg=#7aa2f7'
-	# ble-face vim_airline_a_insert='fg=#1a1b26,bg=#9ece6a'
-	# ble-face vim_airline_a_visual='fg=#1a1b26,bg=#bb9ac7'
-	# ble-face vim_airline_a_commandline='fg=#1a1b26,bg=#ff9e64'
-	# ble-face vim_airline_a_inactive='fg=#1a1b26,bg=#a9b1d6'
-	# ble-face vim_airline_a_replace='fg=#1a1b26,bg=#7aa2f7'
-	#
-	# ble-face vim_airline_b_normal='fg=#7aa2f7,bg=#414868'
-	# ble-face vim_airline_b_insert='fg=#9ece6a,bg=#414868'
-	# ble-face vim_airline_b_visual='fg=#bb9ac7,bg=#414868'
-	# ble-face vim_airline_b_commandline='fg=#ff9e64,bg=#414868'
-	# ble-face vim_airline_b_inactive='fg=#a9b1d6,bg=#414868'
-	# ble-face vim_airline_b_replace='fg=#7aa2f7,bg=#414868'
-	#
-	# ble-face vim_airline_c_normal='fg=#c0caf5'
-	# ble-face vim_airline_c_insert='fg=#c0caf5'
-	# ble-face vim_airline_c_visual='fg=#c0caf5'
-	# ble-face vim_airline_c_commandline='fg=#c0caf5'
-	# ble-face vim_airline_c_inactive='fg=#c0caf5'
+  # ble-import lib/vim-airline
+  #
+  # # I don't need a lot of that
+  # bleopt vim_airline_section_a='\e[1m\q{lib/vim-airline/mode}'
+  # # bleopt vim_airline_section_b='\q{lib/vim-airline/gitstatus}'
+  # bleopt vim_airline_section_b=
+  # # bleopt vim_airline_section_c='\w'
+  # bleopt vim_airline_section_c=
+  # # bleopt vim_airline_section_x='bash'
+  # bleopt vim_airline_section_x=
+  # # bleopt vim_airline_section_y='$_ble_util_locale_encoding[unix]'
+  # bleopt vim_airline_section_y=
+  # bleopt vim_airline_section_z=' \q{history-percentile} \e[1m!\q{history-index}/\!\e[22m \q{position}'
+  #
+  # # tokyonight colors (https://wixdaq.github.io/Tokyo-Night-Website/)
+  # ble-face vim_airline_a='fg=#1a1b26,bg=#7aa2f7'
+  # ble-face vim_airline_b='fg=#7aa2f7,bg=#414868'
+  # ble-face vim_airline_c='fg=#c0caf5'
+  #
+  # ble-face vim_airline_error='fg=#1a1b26,bg=#f7768e'
+  # ble-face vim_airline_term='fg=#f7768e,bg=#414868'
+  # ble-face vim_airline_warning='fg=#c0caf5'
+  #
+  # ble-face vim_airline_a_normal='fg=#1a1b26,bg=#7aa2f7'
+  # ble-face vim_airline_a_insert='fg=#1a1b26,bg=#9ece6a'
+  # ble-face vim_airline_a_visual='fg=#1a1b26,bg=#bb9ac7'
+  # ble-face vim_airline_a_commandline='fg=#1a1b26,bg=#ff9e64'
+  # ble-face vim_airline_a_inactive='fg=#1a1b26,bg=#a9b1d6'
+  # ble-face vim_airline_a_replace='fg=#1a1b26,bg=#7aa2f7'
+  #
+  # ble-face vim_airline_b_normal='fg=#7aa2f7,bg=#414868'
+  # ble-face vim_airline_b_insert='fg=#9ece6a,bg=#414868'
+  # ble-face vim_airline_b_visual='fg=#bb9ac7,bg=#414868'
+  # ble-face vim_airline_b_commandline='fg=#ff9e64,bg=#414868'
+  # ble-face vim_airline_b_inactive='fg=#a9b1d6,bg=#414868'
+  # ble-face vim_airline_b_replace='fg=#7aa2f7,bg=#414868'
+  #
+  # ble-face vim_airline_c_normal='fg=#c0caf5'
+  # ble-face vim_airline_c_insert='fg=#c0caf5'
+  # ble-face vim_airline_c_visual='fg=#c0caf5'
+  # ble-face vim_airline_c_commandline='fg=#c0caf5'
+  # ble-face vim_airline_c_inactive='fg=#c0caf5'
 }
 
 blehook/eval-after-load keymap_vi my/vim-load-hook

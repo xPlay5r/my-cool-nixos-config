@@ -6,8 +6,9 @@
 
 # https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A71-Introduction
 # (ble.sh) Write the following line near the top of .bashrc
-source -- "$(blesh-share)"/ble.sh --attach=none && set -o vi
+source -- "$(blesh-share)"/ble.sh --attach=none
 
+export PATH="$PATH:/home/vlad/.local/share/nvim/mason/staging/nil/bin"
 export EDITOR=nvim
 export MANPAGER='nvim +Man!'
 HISTTIMEFORMAT='%F %T '
@@ -18,7 +19,7 @@ alias l='lsd --color auto --hyperlink auto -A -l'
 alias lt='lsd --color auto --hyperlink auto -A --tree'
 alias li='lsd --color auto --hyperlink auto -A -i'
 alias e='nvim'
-alias c='nvim    +"exe \"norm  \\<C-o>\""'
+alias c='nvim     +"exe \"norm  \\<C-o>\""'
 alias cc='nvim    +"exe \"norm 1\\<C-o>\""'
 alias ccc='nvim   +"exe \"norm 2\\<C-o>\""'
 alias cccc='nvim  +"exe \"norm 3\\<C-o>\""'
@@ -28,19 +29,26 @@ alias ZQ=logout
 alias q=logout
 
 function mkcd {
-	mkdir "$1" && cd "$1"
+  mkdir "$1" && cd "$1"
 }
 
 function mkcdp {
-	mkdir -p "$1" && cd "$1"
+  mkdir -p "$1" && cd "$1"
 }
 
 # this will agree with whatever you tell it
 function this {
-	echo "indeed it ${@}"
+  echo "indeed it ${@}"
 }
 
-# Yes to <CR> (still splits single commands)
+function - {
+  cd -
+}
+
+# Command that is directory is executed as `cd <dir>`
+shopt -s autocd
+
+# Yes to multi-line commands (still splits single commands)
 shopt -s cmdhist lithist
 shopt -s histappend
 

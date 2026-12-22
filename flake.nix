@@ -27,13 +27,16 @@
 
 		# https://discourse.nixos.org/t/how-to-include-other-peoples-flakes-in-your-config/34295/2
 		typy.url = "github:Pazl27/typy-cli";
-	};
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+  };
 
 	outputs = inputs @ {
 		self,
 		nixpkgs,
 		flake-parts,
 		home-manager,
+    nix-flatpak,
 		...
 	}:
 		flake-parts.lib.mkFlake { inherit inputs; } {
@@ -64,6 +67,7 @@
 							home-manager.extraSpecialArgs = { inherit inputs; } // myArgs;
 							home-manager.users.${user}.imports = [ ./users/${user}/home.nix ];
 						}
+            nix-flatpak.nixosModules.nix-flatpak
 					];
 				};
 			};

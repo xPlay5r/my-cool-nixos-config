@@ -466,6 +466,11 @@ window-rule {
 }
 
 window-rule {
+  match app-id="brave" title="^ — \\d\\d:\\d\\d$"
+    open-floating true
+}
+
+window-rule {
     match app-id=r#"org.gnome.Calculator"#
 
     open-floating true
@@ -625,8 +630,8 @@ binds {
     Mod+Ctrl+L     { move-column-right; }
 
 	Mod+Alt+H	{ set-column-width "-5%"; }
-	Mod+Alt+J	{ set-window-height "-5%"; }
-	Mod+Alt+K	{ set-window-height "+5%"; }
+	Mod+Alt+J	{ set-window-height "+5%"; }
+	Mod+Alt+K	{ set-window-height "-5%"; }
 	Mod+Alt+L	{ set-column-width "+5%"; }
 
     // Alternative commands that move across workspaces when reaching

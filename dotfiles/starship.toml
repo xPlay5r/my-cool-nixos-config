@@ -24,8 +24,8 @@ $cmd_duration"""
 disabled = false
 pipestatus = true
 format = "[$status(\\($common_meaning\\))]($style)"
-pipestatus_format = "[\\[](dimmed white)$pipestatus[\\] => ](dimmed white)[$status(\\($common_meaning\\))]($style)"
-pipestatus_separator = "[ | ](dimmed gray)"
+pipestatus_format = "[\\[](dimmed white)$pipestatus[\\]=>](dimmed white)[$status(\\($common_meaning\\))]($style)"
+pipestatus_separator = "[|](dimmed white)"
 style='red'
 
 [character]

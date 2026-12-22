@@ -36,6 +36,7 @@
 		../../modules/home/fastfetch
 		../../modules/home/nvim
 		../../modules/home/monkeytype
+    ../../modules/home/ffmpeg
 
 		# windows
 		../../modules/home/wine

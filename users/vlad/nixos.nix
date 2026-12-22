@@ -8,10 +8,12 @@
 }:
 {
 	imports = [
+    ../../modules/nixos/flatpak.nix
 		../../modules/nixos/keyd.nix
 		../../modules/nixos/waydroid.nix
 		../../modules/nixos/niri.nix
 		../../modules/nixos/disk-management.nix
+    ../../modules/nixos/postgresql.nix
 		../../modules/nixos/gnome.nix
 		../../modules/nixos/unzip.nix
 		../../modules/nixos/manual.nix
