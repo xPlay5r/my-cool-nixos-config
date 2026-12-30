@@ -35,6 +35,7 @@
 		../../modules/home/starship
 		../../modules/home/fastfetch
 		../../modules/home/nvim
+    ../../modules/home/emacs
 		../../modules/home/monkeytype
     ../../modules/home/ffmpeg
 

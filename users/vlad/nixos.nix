@@ -15,6 +15,7 @@
 		../../modules/nixos/disk-management.nix
     ../../modules/nixos/postgresql.nix
 		../../modules/nixos/gnome.nix
+    ../../modules/nixos/inthernet-tools.nix
 		../../modules/nixos/unzip.nix
 		../../modules/nixos/manual.nix
 		../../modules/nixos/python.nix

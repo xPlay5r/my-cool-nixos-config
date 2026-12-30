@@ -1,15 +1,16 @@
 {
-  pkgs,
+  lib,
+  username,
   ...
 }:
 {
   services.postgresql = {
     enable = true;
-    ensureDatabases = [ "mydatabase" ];
-    package = pkgs.postgresql.pg_config;
-    authentication = pkgs.lib.mkOverride 10 ''
-      #type database  DBuser  auth-method
-      local all       all     trust
-    '';
   };
+
+  # https://discourse.nixos.org/t/postgresql-user-permission-setup-for-database-tables-access/5897
+  systemd.services.postgresql.postStart = lib.mkAfter ''
+    $PSQL mydb -tAc 'GRANT ALL ON ALL TABLES IN SCHEMA public TO ${username}' || true
+    $PSQL mydb -tAc 'GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO ${username}' || true
+  '';
 }

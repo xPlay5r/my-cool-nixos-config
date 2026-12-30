@@ -8,8 +8,14 @@
 # (ble.sh) Write the following line near the top of .bashrc
 source -- "$(blesh-share)"/ble.sh --attach=none
 
+# set a normal font in tty
+if [[ "$TERM" == "linux" ]]; then
+  setfont cyr-sun16
+fi
+
 export PATH="$PATH:/home/vlad/.local/share/nvim/mason/staging/nil/bin"
 export EDITOR=nvim
+export BROWSER='w3m'
 export MANPAGER='nvim +Man!'
 HISTTIMEFORMAT='%F %T '
 
@@ -47,6 +53,9 @@ function - {
 
 # Command that is directory is executed as `cd <dir>`
 shopt -s autocd
+
+# Match hidden files with *
+shopt -s dotglob
 
 # Yes to multi-line commands (still splits single commands)
 shopt -s cmdhist lithist

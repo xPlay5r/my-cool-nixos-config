@@ -466,8 +466,12 @@ window-rule {
 }
 
 window-rule {
-  match app-id="brave" title="^ — \\d\\d:\\d\\d$"
+  match app-id="brave" title=r#" — \d\d:\d\d$"#
     open-floating true
+    min-width 598
+    min-height 356
+   	default-floating-position x=4 y=126 relative-to="bottom-left"
+    open-focused false
 }
 
 window-rule {
@@ -488,9 +492,10 @@ window-rule {
 }
 
 window-rule {
-	match app-id="WaydroidHelper"
+	match app-id="waydroid"
 
 	open-floating true
+  open-maximized-to-edges false
 	background-effect {
 		blur false
 	}
