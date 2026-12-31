@@ -3,6 +3,16 @@
 # .bashrc
 
 # https://www.gnu.org/software/bash/manual/bash.html
+# Or $ info bash
+
+# Показать это чтобы остальной .bashrc показался мнгновенным
+fortune | lolcat
+echo
+
+todo_lines="$(todo list | wc -l)"
+if ((todo_lines != 0)); then
+  echo -e "\e[37mУ тебя \e[33m${todo_lines}\e[37m напоминаний -- см. \e[1;95m$ \e[32mtodo \e[mlist\n"
+fi
 
 # https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A71-Introduction
 # (ble.sh) Write the following line near the top of .bashrc

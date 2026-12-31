@@ -12,12 +12,14 @@ in {
 
 	# cli/tui
 	home.packages = with pkgs; [
+    lolcat fortune cowsay
 		python3
 		translate-shell
 		ddgr
 		lsd bat htop btop
 		jq
 		groff
+    todo
 	];
 }
 # vim:ts=2:

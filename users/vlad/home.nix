@@ -32,10 +32,11 @@
 		# cli
 		../../modules/home/bash
 		../../modules/home/blesh
+    ../../modules/home/emacs
+    # ../../modules/home/carbonyl
 		../../modules/home/starship
 		../../modules/home/fastfetch
 		../../modules/home/nvim
-    ../../modules/home/emacs
 		../../modules/home/monkeytype
     ../../modules/home/ffmpeg
 
@@ -84,9 +85,6 @@ gnome-tweaks
 wl-clipboard brightnessctl
 playerctl
 wl-gammactl wooz
-
-# надо
-# amnezia-vpn
 	];
 }
 
